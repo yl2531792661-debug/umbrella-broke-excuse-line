@@ -11,12 +11,14 @@ Winner: Angle 3. The hundred-drizzle loyalty record earns sympathy, then the gus
 import os
 from pathlib import Path
 
+# Final line; the gust's personal grudge turns breakage into betrayal by weather.
 ENTRY = 'I survived a hundred drizzles for you, but that gust outside the station had a personal grudge and, frankly, better timing than your meeting.'
 
 
 def main() -> None:
     assert 1 <= len(ENTRY) <= 200, "entry must be 1 to 200 characters"
     assert ENTRY.strip(), "entry must not be only white space"
+    assert "\n" not in ENTRY, "entry must be one line"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
